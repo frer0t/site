@@ -1,52 +1,48 @@
 ---
 name: gobi platform
-description: Operational coordination layer for logistics execution — connecting shippers, forwarders, transporters, clearing agents, and warehouses around one shared shipment view without replacing the systems they already use.
+description: A web app for sharing rides and sending deliveries. I worked on it as a software engineer from November 2024 to March 2025.
 demo: https://www.gobi.africa/
 tech: web
 type: product
 status: shipped
 size: l
 order: 2
-headline: one shipment, five companies, and nobody looking at the same thing.
-role: software engineer on the gobi team, building the coordination layer.
-standing: live at gobi.africa.
+headline: ask for a ride or send a package, from one place.
+role: software engineer. i built ride-sharing and delivery features, and the ci/cd pipelines.
+standing: i left in march 2025. gobi now focuses on shipment coordination.
 ---
-
-## Context
-
-A single shipment can involve shippers, forwarders, transporters, clearing agents, warehouses, and government processes. Each party may have its own tools — but coordination still falls back to WhatsApp, email, spreadsheets, PDFs, and calls.
-
-**Gobi** is the operational coordination layer around a shipment. It connects people, organizations, and systems in one shared view — without replacing ERP, TMS, fleet tools, or government trade systems.
-
-## What Gobi does
-
-- **Shared shipment record** — details, parties, locations, and documents in one place
-- **Documents & handoffs** — request, exchange, and confirm what each party owns
-- **Milestones & exceptions** — follow each phase, surface blockers and delays
-- **Proof & completion** — confirm delivery and keep a traceable execution record
-
-## Who it’s for
-
-Logistics operators coordinating work **between** organizations — trusted partners, system-agnostic, focused on what is happening, what is blocked, and what needs to happen next.
-
-## How it works
-
-1. **Create shipment** — bring the shipment into one operational record
-2. **Coordinate work** — responsibilities, documents, handoffs, and milestones across parties
-3. **Execute & resolve** — track progress, manage exceptions, confirm completion
-
-## My role
-
-Software engineer on the Gobi team — product engineering for the coordination layer that powers shipment execution across companies.
 
 <Shot
   src="/projects/gobi/dashboard.webp"
   alt="Gobi dashboard with tabs for ride requests, booked trips, and deliveries"
   width={1800}
   height={921}
-  caption="the rides and deliveries dashboard from my time at gobi, with trip details blurred"
+  priority
+  notes={[
+    { x: 46.5, y: 68.5, text: "ride requests, booked trips, and deliveries, one tab apart." },
+    { x: 57, y: 78, text: "search your requests by location." },
+    { x: 69.5, y: 87.8, text: "each ride shows its date, its seats, and whether it's private." },
+  ]}
+  caption="the dashboard in early 2025, with trip details blurred"
 />
 
-## Outcome
+## Context
 
-Live at [gobi.africa](https://www.gobi.africa/). Structured shipment workflows instead of fragmented chats and spreadsheets.
+Getting a ride and sending a package are usually two different apps. When I joined, **Gobi** was bringing both into one.
+
+## What it did
+
+- **Ride requests**: post a route, a date, and the number of seats you need
+- **Booked trips**: keep track of the rides you've booked
+- **Deliveries**: follow your packages from the same dashboard
+
+## What I built
+
+- **Ride-sharing**: features for requesting and managing rides
+- **Deliveries**: the delivery system that sits beside them
+- **Infrastructure**: tuning so the platform could scale
+- **CI/CD**: pipelines with GitHub Actions
+
+## Where Gobi is now
+
+Gobi has since moved to coordinating shipments between companies. You can see the current product at [gobi.africa](https://www.gobi.africa/). I didn't work on that version.
