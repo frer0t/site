@@ -17,6 +17,7 @@ export function getProject(slug: string) {
   return {
     project: all[index],
     prev: all[index - 1] ?? null,
-    next: all[index + 1] ?? null,
+    // the last project loops back to the first
+    next: all.length > 1 ? all[(index + 1) % all.length] : null,
   };
 }
