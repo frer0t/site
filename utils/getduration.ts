@@ -1,20 +1,15 @@
 import { intervalToDuration, parseISO } from "date-fns";
+
 export default (startDate: string, endDate?: string) => {
-  const durationObj = intervalToDuration({
+  // date-fns leaves out units that are zero, so default them
+  const { years = 0, months = 0 } = intervalToDuration({
     start: parseISO(startDate),
     end: endDate ? parseISO(endDate) : new Date(),
   });
 
-  let durationStr = "";
+  const parts: string[] = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
 
-  if (durationObj && durationObj.years) {
-    if (durationObj.years > 1) {
-      durationStr = `${durationObj.years} yrs `;
-    } else if (durationObj.years === 1) {
-      durationStr = `${durationObj.years} yr `;
-    }
-  }
-  durationStr += `${durationObj.months} mos`;
-
-  return durationStr;
+  return parts.join(" ") || "less than 1 mo";
 };
