@@ -71,8 +71,8 @@ const career: ICareerCompany[] = [
   },
   {
     company: "Gobi",
-    companyLink: "https://www.gobi.rw/",
-    logoUrl: logoFromDomain("gobi.rw"),
+    companyLink: "https://www.gobi.africa/",
+    logoUrl: logoFromDomain("gobi.africa"),
     roles: [
       {
         role: "Software Engineer",
