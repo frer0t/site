@@ -33,6 +33,8 @@ const solidButton =
   "bg-mygreen-ink text-white hover:bg-myblack dark:bg-myred dark:hover:bg-white dark:hover:text-myblack";
 const outlineButton =
   "border border-metal-400 text-myblack hover:border-mygreen-ink hover:text-mygreen-ink dark:text-white dark:hover:border-myred-ink dark:hover:text-myred-ink";
+const backLinkClass =
+  "inline-flex min-h-11 items-center gap-2 font-mono text-sm text-metal-500 transition-colors hover:text-mygreen-ink dark:text-metal-300 dark:hover:text-myred-ink";
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
   const { slug } = await params;
@@ -56,7 +58,11 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     <>
       <Header key={slug} secretTitle={`/${project.name}`} />
       <main className="overflow-x-clip">
-        <div className="mx-auto max-w-[1168px] px-4 pb-16 pt-10 md:px-6 md:pt-20">
+        <div className="mx-auto max-w-[1168px] px-4 pb-16 pt-6 md:px-6 md:pt-8">
+          <Link href="/portfolio" className={`${backLinkClass} mb-6 md:mb-10`}>
+            <span aria-hidden>←</span> back to /portfolio
+          </Link>
+
           <p className="max-w-[1000px] text-balance text-[40px] font-black leading-[1.06] tracking-tight text-myblack sm:text-6xl lg:text-[82px] dark:text-white">
             {project.headline ?? project.name}
           </p>
@@ -115,6 +121,9 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
                 <span className="font-medownhere text-6xl leading-[1.1] md:text-[80px]">
                   {next.name} <span aria-hidden>→</span>
                 </span>
+              </Link>
+              <Link href="/portfolio" className={`${backLinkClass} mt-6`}>
+                <span aria-hidden>←</span> all projects
               </Link>
             </nav>
           )}
