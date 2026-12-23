@@ -26,7 +26,8 @@ const Nav = () => {
               href={href}
               title={`navigate to ${label}`}
               className={`inline-flex min-h-7 items-center text-sm sm:text-lg leading-none lowercase transition-colors duration-300 hover:text-mygreen dark:hover:text-myred ${
-                pathname === href
+                pathname === href ||
+                (href !== "/" && pathname.startsWith(`${href}/`))
                   ? "text-mygreen underline decoration-wavy decoration-from-font underline-offset-4 dark:text-myred"
                   : "text-myblack dark:text-white"
               }`}

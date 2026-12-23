@@ -32,7 +32,7 @@ const projects = defineCollection({
       slug: s.path(),
       name: s.string().max(120),
       description: s.string().max(500),
-      demo: s.string(),
+      demo: s.string().optional(),
       github: s.string().optional(),
       type: s.enum(["client", "oss", "product"]),
       tech: s.enum([
@@ -42,11 +42,19 @@ const projects = defineCollection({
         "devops/cloud",
         "ai/ml",
         "package",
+        "desktop",
       ]),
       size: s.enum(["s", "m", "l"]),
       status: s.enum(["in-progress", "shipped"]),
       order: s.number(),
       cover: s.string().optional(),
+      /** Bold opening line of the detail page: the problem, in one sentence. */
+      headline: s.string().max(120).optional(),
+      /** Shown at the top of the detail page. */
+      role: s.string().max(160).optional(),
+      stack: s.array(s.string()).optional(),
+      /** Where the project is today, e.g. "live at gobi.africa". */
+      standing: s.string().max(160).optional(),
       toc: s.toc(),
       metadata: s.metadata(),
       code: s.mdx(),

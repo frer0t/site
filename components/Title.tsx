@@ -69,6 +69,7 @@ const Title = ({
         className
       )}
       title={`Decrypted: ${secretTitle}`}
+      aria-label={secretTitle}
     >
       {text}
       <motion.span

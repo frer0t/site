@@ -1,0 +1,73 @@
+---
+name: Money Log
+description: A desktop app that puts your bank, MoMo, and cash together in Rwandan francs, and warns you before a budget runs out.
+github: https://github.com/frer0t/moneylog
+tech: desktop
+type: oss
+status: shipped
+size: m
+order: 5
+headline: bank, momo, cash. three balances and no total.
+role: i designed and built all of it, the client, the server, and the assistant.
+stack: [java 17, swing, rmi, hibernate, postgresql]
+standing: finished. a side project i built for school, open source.
+---
+
+<Shot
+  src="/projects/money-log/dashboard.webp"
+  alt="Money Log dashboard with total balance, budget used, daily average, and recent transactions"
+  width={1600}
+  height={1019}
+  priority
+  notes={[
+    { x: 81, y: 79, text: "every account in one place. flip through them here." },
+    { x: 45.5, y: 47, text: "fills up as you spend. at 80% of a budget you get an email." },
+    { x: 63.2, y: 54.5, text: "projects the whole month, so you find out on day 17, not day 31." },
+  ]}
+/>
+
+<BeforeAfter
+  before="knowing what you spent this month means opening each one and adding it up yourself."
+  scraps={["bank", "momo", "cash"]}
+  after="after: one total"
+  value="5,722,757"
+  unit="rwf"
+  note="across 3 accounts, from the sample data above"
+/>
+
+<ChatDraft
+  title="the assistant suggests, you save"
+  ask="add 3,500 moto to town from momo"
+  reply="here it is. click add to save it."
+  item="moto to town"
+  detail="transport, momo"
+  amount="-3,500"
+  unit="rwf"
+  action="add"
+  caption="a sketch of the flow, not a screenshot"
+>
+
+A wrong answer is annoying. A wrong transaction corrupts your records. So the assistant only drafts, and nothing is saved until you click add.
+
+The server checks each draft too: your account, a category that fits, a positive amount, and no future dates.
+
+</ChatDraft>
+
+## A warning before the limit
+
+Each category gets a monthly limit. You get an email at 80%, and another when you pass it.
+
+<Shot
+  src="/projects/money-log/budgets.webp"
+  alt="Budgets page with six categories, one near its limit and one over budget"
+  width={1600}
+  height={1019}
+/>
+
+## Making Swing look current
+
+Swing's defaults look dated. I drew the gauge, bar charts, cards, and date picker myself, so every page shares one style.
+
+## Under the hood
+
+A Java 17 Swing client talks to a server over RMI. The server uses Hibernate and PostgreSQL, sends email through RabbitMQ and Resend, and does the math before the assistant sees any numbers.

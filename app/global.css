@@ -10,6 +10,9 @@
   --color-myblack: rgb(19, 25, 35);
   --color-myred: rgb(122, 84, 121);
   --color-mygreen: rgb(60, 161, 137);
+  /* readable versions of the accents, for text and filled buttons */
+  --color-mygreen-ink: #237a66;
+  --color-myred-ink: #c79dc5;
 
   --color-metal-25: #f9fafb;
   --color-metal-50: #f0f3f9;

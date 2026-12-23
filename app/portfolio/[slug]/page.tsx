@@ -1,8 +1,7 @@
-import Badge from "@/components/Badge";
 import MDXContent from "@/components/blog/MDXContent";
-import { blogMdxComponents } from "@/components/blog/mdxComponents";
+import Header from "@/components/Header";
+import { projectMdxComponents } from "@/components/project/mdxComponents";
 import { getProject, getProjectSlugs } from "@/lib/projects";
-import { cn } from "@/utils/cn";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,124 +27,109 @@ export async function generateMetadata({
   };
 }
 
-const linkButtonClass =
-  "inline-flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 font-mono text-[12px] text-black/70 transition-colors duration-200 hover:border-mygreen hover:bg-mygreen hover:text-white dark:border-white/20 dark:text-white/70 dark:hover:border-myred dark:hover:bg-myred";
+const buttonClass =
+  "inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-[17px] font-medium transition-colors duration-200";
+const solidButton =
+  "bg-mygreen-ink text-white hover:bg-myblack dark:bg-myred dark:hover:bg-white dark:hover:text-myblack";
+const outlineButton =
+  "border border-metal-400 text-myblack hover:border-mygreen-ink hover:text-mygreen-ink dark:text-white dark:hover:border-myred-ink dark:hover:text-myred-ink";
+const backLinkClass =
+  "inline-flex min-h-11 items-center gap-2 font-mono text-sm text-metal-500 transition-colors hover:text-mygreen-ink dark:text-metal-300 dark:hover:text-myred-ink";
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
   const { slug } = await params;
   const entry = getProject(slug);
   if (!entry) notFound();
 
-  const { project, prev, next } = entry;
+  const { project, next } = entry;
+
+  const facts = [
+    { label: "my role", value: project.role },
+    { label: "built with", value: project.stack?.join(", ") },
+    {
+      label: "where it stands",
+      value:
+        project.standing ??
+        (project.status === "shipped" ? "shipped" : "in progress"),
+    },
+  ].filter((fact) => fact.value);
 
   return (
-    <main>
-      <div className="mx-auto max-w-5xl px-4 pb-24 pt-6 md:px-6">
-        <Link
-          href="/portfolio"
-          className="my-7 inline-flex items-center gap-2 font-mono text-sm text-metal-500 transition-colors hover:text-mygreen dark:text-metal-400 dark:hover:text-myred"
-        >
-          <span>←</span>
-          <span>back to /portfolio</span>
-        </Link>
+    <>
+      <Header key={slug} secretTitle={`/${project.name}`} />
+      <main className="overflow-x-clip">
+        <div className="mx-auto max-w-[1168px] px-4 pb-16 pt-6 md:px-6 md:pt-8">
+          <Link href="/portfolio" className={`${backLinkClass} mb-6 md:mb-10`}>
+            <span aria-hidden>←</span> back to /portfolio
+          </Link>
 
-        <div className="mb-4.5 flex flex-wrap gap-2">
-          <Badge color="orange">{project.type}</Badge>
-          <Badge color="green">{project.tech}</Badge>
-          <Badge color="purple" className="uppercase">
-            {project.size}
-          </Badge>
-          <span className="inline-flex items-center font-mono text-[11px] text-metal-500 dark:text-metal-400">
-            {project.status === "shipped" ? "○ shipped" : "● in progress"}
-          </span>
-        </div>
+          <p className="max-w-[1000px] text-balance text-[40px] font-black leading-[1.06] tracking-tight text-myblack sm:text-6xl lg:text-[82px] dark:text-white">
+            {project.headline ?? project.name}
+          </p>
 
-        <h1 className="mb-5.5 max-w-[820px] text-3xl font-extrabold leading-[1.15] text-myblack sm:text-4xl md:text-[44px] dark:text-white">
-          {project.name}
-        </h1>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-12 gap-y-6 md:mt-8">
+            <p className="max-w-[620px] text-lg leading-[1.5] text-metal-700 md:text-[21px] dark:text-metal-200">
+              {project.description}
+            </p>
+            {(project.demo || project.github) && (
+              <div className="flex flex-wrap gap-3">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${buttonClass} ${solidButton}`}
+                  >
+                    visit {new URL(project.demo).hostname.replace(/^www\./, "")}
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${buttonClass} ${project.demo ? outlineButton : solidButton}`}
+                  >
+                    <FaGithub size={18} aria-hidden />
+                    read the source
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
 
-        <p className="mb-8 max-w-[680px] font-mono text-[14px] leading-[1.65] text-metal-500 dark:text-metal-400">
-          {project.description}
-        </p>
+          <dl className="mt-10 grid gap-x-12 gap-y-6 border-t border-dashed border-mygreen/50 pt-7 md:mt-12 md:grid-cols-3 dark:border-myred">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-[15px] text-metal-500 dark:text-metal-300">{fact.label}</dt>
+                <dd className="text-[17px] font-medium leading-[1.6] text-myblack dark:text-white">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-        <div className="mb-10 flex flex-wrap gap-3">
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkButtonClass}
-          >
-            visit demo
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 14 14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <path d="M3 11 L11 3" />
-              <path d="M5 3 H11 V9" />
-            </svg>
-          </a>
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkButtonClass}
-            >
-              <FaGithub size={14} />
-              source
-            </a>
+          <article className="mt-2 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-16">
+            <MDXContent code={project.code} components={projectMdxComponents} />
+          </article>
+
+          {next && (
+            <nav aria-label="more projects" className="mt-16 md:mt-24">
+              <Link
+                href={`/portfolio/${next.slug}`}
+                className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-dashed border-mygreen/50 pt-8 text-myblack transition-colors hover:text-mygreen-ink dark:border-myred dark:text-white dark:hover:text-myred-ink"
+              >
+                <span className="text-[17px] text-metal-500 dark:text-metal-300">next project</span>
+                <span className="font-medownhere text-6xl leading-[1.1] md:text-[80px]">
+                  {next.name} <span aria-hidden>→</span>
+                </span>
+              </Link>
+              <Link href="/portfolio" className={`${backLinkClass} mt-6`}>
+                <span aria-hidden>←</span> all projects
+              </Link>
+            </nav>
           )}
         </div>
-
-        <article className="min-w-0 max-w-[720px]">
-          <MDXContent code={project.code} components={blogMdxComponents} />
-        </article>
-
-        {(prev || next) && (
-          <>
-            <div className="my-10 border-t border-dashed border-mygreen/40 dark:border-myred/40" />
-            <div className="flex flex-col gap-4 sm:flex-row">
-              {prev && (
-                <Link
-                  href={`/portfolio/${prev.slug}`}
-                  className="flex-1 rounded-2xl border border-mygreen/25 px-5.5 py-4.5 transition-colors hover:border-mygreen dark:border-myred/25 dark:hover:border-myred"
-                >
-                  <div className="mb-1.5 font-mono text-[11px] font-medium text-mygreen dark:text-myred">
-                    ← previous
-                  </div>
-                  <div className="text-[15px] font-bold text-myblack dark:text-white">
-                    {prev.name}
-                  </div>
-                </Link>
-              )}
-              {next && (
-                <Link
-                  href={`/portfolio/${next.slug}`}
-                  className={cn(
-                    "flex-1 rounded-2xl border border-mygreen/25 px-5.5 py-4.5 text-right transition-colors hover:border-mygreen dark:border-myred/25 dark:hover:border-myred",
-                    !prev && "sm:ml-auto"
-                  )}
-                >
-                  <div className="mb-1.5 font-mono text-[11px] font-medium text-mygreen dark:text-myred">
-                    next →
-                  </div>
-                  <div className="text-[15px] font-bold text-myblack dark:text-white">
-                    {next.name}
-                  </div>
-                </Link>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-    </main>
+      </main>
+    </>
   );
 };
 

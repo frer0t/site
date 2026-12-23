@@ -192,32 +192,34 @@ const Projects = ({ projects }: { projects: ProjectSummary[] }) => {
                       <FaGithub size={14} />
                     </a>
                   )}
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.name}`}
-                    onClick={() => capture("project_demo_opened", project)}
-                    className={cn(
-                      linkButtonClass,
-                      "group-hover:border-mygreen group-hover:bg-mygreen group-hover:text-white group-hover:-rotate-45 dark:group-hover:border-myred dark:group-hover:bg-myred"
-                    )}
-                  >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${project.name}`}
+                      onClick={() => capture("project_demo_opened", project)}
+                      className={cn(
+                        linkButtonClass,
+                        "group-hover:border-mygreen group-hover:bg-mygreen group-hover:text-white group-hover:-rotate-45 dark:group-hover:border-myred dark:group-hover:bg-myred"
+                      )}
                     >
-                      <path d="M3 11 L11 3" />
-                      <path d="M5 3 H11 V9" />
-                    </svg>
-                  </a>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        <path d="M3 11 L11 3" />
+                        <path d="M5 3 H11 V9" />
+                      </svg>
+                    </a>
+                  )}
                 </div>
               </div>
 
